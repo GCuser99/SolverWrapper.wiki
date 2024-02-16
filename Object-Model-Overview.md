@@ -1,16 +1,5 @@
 Below is an overview of the SolverWrapper Object Model. See the [Wiki Home](https://github.com/GCuser99/SolverWrapper/wiki) for usage topics.
  
-***
-### ClassFactory
-This class is used for object instantiation when referencing SolverWrapper externally from another code project. It is not needed if referencing SolverWrapper from within the same project or when using the [twinBASIC](https://twinbasic.com/) ActiveX DLL solution. Example usage:
-```vba
-Dim problem As SolverWrapper.SolvProblem
-Set problem = SolverWrapper.New_SolvProblem
-```
- 
-| Class  | Method/Property |Description|
-| ---------------- | ------------- | ------------- |
-|ClassFactory|New_SolvProblem|Instantiates a SolvProblem object|
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
 ***
@@ -24,8 +13,8 @@ A class to set/manage Solver constraints. Example usage:
 | ---------------- | ------------- | ------------- |
 |SolvConstraints|Add|Adds a constraint to the current problem.|
 |SolvConstraints|AddBounded|Adds a bounded constraint to the current problem. Equivalent to adding both cellRef>=lowBound and cellRef<=highBound|
-|SolvConstraints|AreSatisfied|Returns True if all model Constraints are satisfied. Use in Trial macro to filter intermediate solutions.|
-|SolvConstraints|Change|Changes a constraint of the current problem.|
+|SolvConstraints|AreSatisfied|Returns True if all model Constraints are satisfied.|
+|SolvConstraints|Change|Changes a constraint of the current problem. If cellRef AND relation do not match an existing constraint, then use Relax and Add instead.|
 |SolvConstraints|ChangeBounded|Changes a bounded constraint of the current problem.|
 |SolvConstraints|Count|Gets the total number of constraints set for the current problem.|
 |SolvConstraints|Relax|Deletes a constraint from the current problem.|
@@ -41,9 +30,8 @@ A class to define the Decision variable, i.e. the cells that are changed in orde
 | ---------------- | ------------- | ------------- |
 |SolvDecisionVars|Add|Adds a cell or range of cells that will be changed to achieve desired result in the target (objective) cell.|
 |SolvDecisionVars|CellRange|Gets the Decision variable cell range.|
-|SolvDecisionVars|CellValues|Gets the Decision variable cell values.|
 |SolvDecisionVars|Count|Gets the total number of Decision variables.|
-|SolvDecisionVars|Initialize|Initializes Decision Variables to user-specified values - can be a constant to assign to all, or an array of values to assign to each variable.|
+|SolvDecisionVars|Initialize|Initializes Decision Variables to user-specified values - can be a constant to assign to all, or a list of values to assign to each variable.|
 |SolvDecisionVars|Remove|Removes a cell or range of cells from the Decision variable set|
 |SolvDecisionVars|RemoveAll|Removes all Decision variables.|
  
@@ -58,7 +46,6 @@ A class to define the Solver Objective function. Example usage:
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
 |SolvObjective|CellRange|Gets the Objective variable cell value.|
-|SolvObjective|CellValue|Gets the Objective variable cell value.|
 |SolvObjective|Define|Sets the Objective (Target) cell and parameters.|
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
@@ -71,14 +58,13 @@ A class to set Solver Options. Example usage:
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|SolvOptions|AssumeLinear|True to have Solver assume that the underlying model is linear, and use the Simplex LP Solving method. This speeds the solution process, but it should be used only if all the relationships in the model are linear. The default value is False.|
 |SolvOptions|AssumeNonNeg|True to have Solver assume a lower limit of zero for all decision variable cells that do not have explicit lower limits Constraints (the cells must contain nonnegative values). False to have Solver use only the limits specified in the Constraints.|
 |SolvOptions|Convergence|A number between 0 (zero) and 1 that specifies the convergence tolerance for the GRG Nonlinear Solving and Evolutionary Solving methods.  For the GRG method, when the relative change in the target cell value is less than this tolerance for the last five iterations, Solver stops.  For the Evolutionary method, when 99% or more of the members of the population have fitness values whose relative (i.e. percentage) difference is less than this tolerance, Solver stops. In both cases, Solver displays the message Solver converged to the current solution. All constraints are satisfied.|
 |SolvOptions|Derivatives|Specifies forward differencing or central differencing for estimates of partial derivatives of the objective and constraint functions: 1 represents forward differencing, and 2 represents central differencing. Central differencing requires more worksheet recalculations, but it may help with problems that generate a message saying that Solver could not improve the solution. With constraints whose values change rapidly near their limits, you should use central differencing. The default value is 1 (forward differencing).|
 |SolvOptions|Estimates|Specifies the approach used to obtain initial estimates of the basic variables in each one-dimensional search: 1 represents tangent estimates, and 2 represents quadratic estimates. Tangent estimates use linear extrapolation from a tangent vector. Quadratic estimates use quadratic extrapolation; this may improve the results for highly nonlinear problems. The default value is 1 (tangent estimates).|
 |SolvOptions|IntTolerance|A decimal number between 0 (zero) and 100 that specifies the Integer Optimality percentage tolerance. This argument applies only if integer constraints have been defined; it specifies that Solver can stop if it has found a feasible integer solution whose objective is within this percentage of the best known bound on the objective of the true integer optimal solution.  A larger percentage tolerance would tend to speed up the solution process.|
-|SolvOptions|Iterations|The maximum number of iterations Solver will use in solving the problem. The value must be a positive integer.|
 |SolvOptions|MaxIntegerSols|The maximum number of feasible (or integer feasible) solutions Solver will consider in problems with integer constraints, and problems solved via the Evolutionary Solving method. The value must be a positive integer.|
+|SolvOptions|MaxIterations|The maximum number of iterations Solver will use in solving the problem. The value must be a positive integer.|
 |SolvOptions|MaxSubproblems|The maximum number of subproblems Solver will explore in problems with integer constraints, and problems solved via the Evolutionary Solving method. The value must be a positive integer.|
 |SolvOptions|MaxTime|The maximum amount of time (in seconds) Solver will spend solving the problem. The value must be a positive integer.|
 |SolvOptions|MaxTimeNoImp|When the Evolutionary Solving method is used, the maximum amount of time (in seconds) Solver will continue solving without finding significantly improved solutions to add to the population. The value must be a positive integer.|
@@ -104,6 +90,8 @@ Dim problem as New SolvProblem
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
+|SolvProblem|AfterSolve|Fires on each solution trial iteration to allow user to perform intermediate processing.|
+|SolvProblem|BeforeSolve|Fires on each solution trial iteration to allow user to perform intermediate processing.|
 |SolvProblem|CleanUp|Cleans the problem worksheet of all solver associated info.|
 |SolvProblem|Constraints|Exposes the Constraints object.|
 |SolvProblem|DecisionVars|Exposes the DecisionVars object.|
@@ -112,9 +100,11 @@ Dim problem as New SolvProblem
 |SolvProblem|Objective|Exposes the Objective object.|
 |SolvProblem|Reset|Resets the problem objective and decision variables without affecting the solver options.|
 |SolvProblem|SaveSolutionsToRange|Saves all intermediate and final solutions to the given Worksheet Range.|
+|SolvProblem|ShowTrial|Fires on each solution trial iteration to allow user to perform intermediate processing.|
 |SolvProblem|SolveIt|Solves the currently defined problem. Returns the Solver result code.|
 |SolvProblem|Solver|Exposes the Solver object.|
 |SolvProblem|SolverCodeToString|Returns the string message associated with the Solver code returned by SolveIt method.|
+|SolvProblem|SolverSheet|Returns a reference to the current problem Worksheet|
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
 ***
@@ -123,9 +113,11 @@ A class to manage Solver Engine and Options.
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
+|SolvSolver|EnableEvents|Enables the ShowTrial, BeforeSolve, AfterSolve events of the SolvProblem class (default = False).|
 |SolvSolver|Method|Sets/Gets the solver method (engine) to use to solve the problem.|
 |SolvSolver|Options|Exposes the Solver Options object.|
 |SolvSolver|Reset|Resets all Option values to defaults.|
 |SolvSolver|SaveAllTrialSolutions|Sets whether all intermediate solutions attempted should be saved - see GetAllSolutions to return solution array.|
+|SolvSolver|UserCallbackMacroName|Sets the name of the user-defined callback function that will be called on each trial solution. If this is used in conjunction with th ShowTrial event, then the return value from the callback function takes precedence over the return value from the event. |
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
