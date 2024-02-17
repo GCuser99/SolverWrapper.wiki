@@ -9,8 +9,8 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 3. [Using the VBA code library](https://github.com/GCuser99/SolverWrapper/wiki#using-the-vba-code-library)
 4. [A Simple Example](https://github.com/GCuser99/SolverWrapper/wiki#a-simple-example)
 5. [Using Events](https://github.com/GCuser99/SolverWrapper/wiki#using-events)
-6. [Using the Callback](https://github.com/GCuser99/SolverWrapper/using-the-callback)
-7. [FAQ](https://github.com/GCuser99/SolverWrapper/faq)
+6. [Using the Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-callback)
+7. [FAQ](https://github.com/GCuser99/SolverWrapper/wiki#faq)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview)
 
