@@ -74,7 +74,7 @@ Sub Solve_Portfolio_of_Securities()
     'Step 7: solve the optimization problem
     Problem.SolveIt
     
-    'save all trial solutions that passed the constraints to the worksheet
+    'Step 8: save all trial solutions that passed the constraints to the worksheet for post-processing analysis
     If Problem.Solver.SaveAllTrialSolutions Then
         ws.Range("o2:az10000").ClearContents
         Problem.SaveSolutionsToRange ws.Range("o2"), keepOnlyValid:=True
