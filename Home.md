@@ -8,8 +8,8 @@ Welcome to the SolverWrapper Wiki! UNDER CONSTRUCTION
 2. [Using the ActiveX DLL](https://github.com/GCuser99/SolverWrapper/wiki#using-the-activex-dll)
 3. [Using the VBA code library](https://github.com/GCuser99/SolverWrapper/wiki#using-the-vba-code-library)
 4. [A Simple Example](https://github.com/GCuser99/SolverWrapper/wiki#a-simple-example)
-5. [Using Events](https://github.com/GCuser99/SolverWrapper/wiki#using-events)
-6. [Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-enhanced-callback)
+5. [Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-enhanced-callback)
+6. [Using SolverWrapper Events](https://github.com/GCuser99/SolverWrapper/wiki#using-solverWrapper-events)
 7. [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview)
@@ -111,7 +111,56 @@ The image below shows the result of running the above optimization procedure.
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
 
-### Using Events
+### Using the Enhanced Callback
+
+Just as with the Solver Add-in, SolverWrapper allows one to monitor the optimization progress through a callback function. However, SolverWrapper improves on this by not only passing the callback trigger reason, but also passing the trial number and the parent SolvProblem object for programming convenience. In order to activate the callback, one must set the following before running the SolveIt method:
+```vba
+    'pass the name of the user-defined callback function
+    Problem.Solver.UserCallbackMacroName = "ShowTrial" 'assumes ShowTrial function resides in ThisWorkbook
+    'Problem.Solver.UserCallbackMacroName = ActiveWorkbook.Name & "!" & "ShowTrial" 'if not in ThisWorkbook
+    
+    Problem.SolveIt
+```
+The following illustrates an example callback function. The function must adhere to the following input arguments, and must return a Boolean specifying whether or not to stop Solver.
+```vba
+Function ShowTrial(ByVal reason As Long, ByVal trialNum As Long, oProblem As SolvProblem) As Boolean
+    Dim i As Long
+    
+    If trialNum = 1 Then Debug.Print "Solver started on Worksheet: " & oProblem.SolverSheet.Name
+    
+    Debug.Print "Trial number: " & trialNum
+    Debug.Print "Objective: " & oProblem.Objective.CellRange.value
+    
+    For i = 1 To oProblem.DecisionVars.Count
+        Debug.Print oProblem.DecisionVars.CellRange(i).Address, oProblem.DecisionVars.CellRange(i).value
+    Next i
+    
+    Debug.Print "Constraints Satisfied? " & oProblem.Constraints.AreSatisfied
+    
+    'decide whether to stop solver based on the reason for the event trigger
+    Select Case reason
+        Case SlvCallbackReason.slvShowIterations 'new iteration has completed or user hit esc key
+            stopSolver = False
+        Case SlvCallbackReason.slvMaxTimeLimit
+            stopSolver = True 'if set to True then solver is stopped!
+        Case SlvCallbackReason.slvMaxIterationsLimit
+            stopSolver = False
+        Case SlvCallbackReason.slvMaxSubproblemsLimit
+            stopSolver = False
+        Case SlvCallbackReason.slvMaxSolutionsLimit
+            stopSolver = False
+    End Select
+    
+    ShowTrial = stopSolver
+End Function
+```
+
+[Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
+***
+
+### Using SolverWrapper Events
+
+An arguably more powerful alternative to the callback function for monitoring optimization progress is through the use of SolverWrapper native events.
 
 ```vba
     'must enable events to use this
@@ -181,53 +230,6 @@ Private Sub Class_Terminate()
     Debug.Print "terminating SolvEventSink"
 End Sub
 ```
-[Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
-***
-
-### Using the Enhanced Callback
-
-Just as with the Solver Add-in, SolverWrapper allows one to monitor the optimization progress through a callback function. However, SolverWrapper improves on this by not only passing the callback trigger reason, but also passing the trial number and the parent SolvProblem object for programming convenience. In order to activate the callback, one must set the following before running the SolveIt method:
-```vba
-    'pass the name of the user-defined callback function
-    Problem.Solver.UserCallbackMacroName = "ShowTrial" 'assumes ShowTrial function resides in ThisWorkbook
-    'Problem.Solver.UserCallbackMacroName = ActiveWorkbook.Name & "!" & "ShowTrial" 'if not in ThisWorkbook
-    
-    Problem.SolveIt
-```
-The following illustrates an example callback function. The function must adhere to the following input arguments, and must return a Boolean specifying whether or not to stop Solver.
-```vba
-Function ShowTrial(ByVal reason As Long, ByVal trialNum As Long, oProblem As SolvProblem) As Boolean
-    Dim i As Long
-    
-    If trialNum = 1 Then Debug.Print "Solver started on Worksheet: " & oProblem.SolverSheet.Name
-    
-    Debug.Print "Trial number: " & trialNum
-    Debug.Print "Objective: " & oProblem.Objective.CellRange.value
-    
-    For i = 1 To oProblem.DecisionVars.Count
-        Debug.Print oProblem.DecisionVars.CellRange(i).Address, oProblem.DecisionVars.CellRange(i).value
-    Next i
-    
-    Debug.Print "Constraints Satisfied? " & oProblem.Constraints.AreSatisfied
-    
-    'decide whether to stop solver based on the reason for the event trigger
-    Select Case reason
-        Case SlvCallbackReason.slvShowIterations 'new iteration has completed or user hit esc key
-            stopSolver = False
-        Case SlvCallbackReason.slvMaxTimeLimit
-            stopSolver = True 'if set to True then solver is stopped!
-        Case SlvCallbackReason.slvMaxIterationsLimit
-            stopSolver = False
-        Case SlvCallbackReason.slvMaxSubproblemsLimit
-            stopSolver = False
-        Case SlvCallbackReason.slvMaxSolutionsLimit
-            stopSolver = False
-    End Select
-    
-    ShowTrial = stopSolver
-End Function
-```
-
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
 
