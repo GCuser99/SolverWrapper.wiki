@@ -99,7 +99,7 @@ For example, to restrict a Decision variable to be between a value of 0 and 100,
 * LP Simplex: Use for problems that are linear.
 * Evolutionary: Use for problems that are non-smooth.
 
-**Step 6: Set the Solver Options.**
+**Step 6: Set the Solver Options.** Solver has many optional settings that affect the Solver search, such as convergence criteria. For more info, see the [SolvOptions class](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#solvoptions) in the [Object Model Overview]().
 
 **Step 7: Solve the Problem.**
 
