@@ -113,6 +113,74 @@ The image below shows the result of running the above optimization procedure.
 
 ### Using Events
 
+```vba
+    'must enable events to use this
+    Problem.Solver.EnableEvents = True
+    If Problem.Solver.EnableEvents Then
+        'connect-up ShowTrial event proccessing class (optional!)
+        Dim eventSink As SolverEventSink
+        Set eventSink = New SolverEventSink
+        Set eventSink.Problem = Problem
+    End If
+    
+    Problem.SolveIt
+```
+
+```vba
+'@ModuleDescription "This class is an example of one that would be written by user to trap and process events triggered by the SolvProblem class."
+'@folder("SolverWrapper.Examples")
+
+'The EnableEvents property of the SolvSolver class must be set to True to activate SolverWrapper events
+
+'@MemberAttribute VB_VarHelpID, -1
+Private WithEvents oProblem As SolvProblem
+
+Private Sub oProblem_ShowTrial(ByVal reason As Long, ByVal trialNum As Long, stopSolver As Boolean)
+    'this event is triggered for any one of the reasons below
+    Dim i As Long
+    
+    Debug.Print "Trial number: " & trialNum
+    Debug.Print "Objective: " & oProblem.Objective.CellRange.value
+    
+    For i = 1 To oProblem.DecisionVars.Count
+        Debug.Print oProblem.DecisionVars.CellRange(i).Address, oProblem.DecisionVars.CellRange(i).value
+    Next i
+    
+    Debug.Print "Constraints Satisfied? " & oProblem.Constraints.AreSatisfied
+    
+    'decide whether to stop solver based on the reason for the event trigger
+    Select Case reason
+        Case SlvCallbackReason.slvShowIterations 'new iteration has completed or user hit esc key
+            stopSolver = False
+        Case SlvCallbackReason.slvMaxTimeLimit
+            stopSolver = True 'if set to True then solver is stopped!
+        Case SlvCallbackReason.slvMaxIterationsLimit
+            stopSolver = False
+        Case SlvCallbackReason.slvMaxSubproblemsLimit
+            stopSolver = False
+        Case SlvCallbackReason.slvMaxSolutionsLimit
+            stopSolver = False
+    End Select
+End Sub
+
+Private Sub oProblem_BeforeSolve(stopSolver As Boolean)
+    Debug.Print "Solver started on Worksheet: " & oProblem.SolverSheet.Name
+End Sub
+
+Private Sub oProblem_AfterSolve(ByVal returnMsgCode As Long, ByVal trialNum As Long)
+    Debug.Print "Solver completed with iterations= " & trialNum
+    Debug.Print "Solver return code= " & oProblem.SolverCodeToString(returnMsgCode)
+End Sub
+
+Public Property Set Problem(obj As SolvProblem)
+    Set oProblem = obj
+End Property
+
+Private Sub Class_Terminate()
+    Set oProblem = Nothing
+    Debug.Print "terminating SolvEventSink"
+End Sub
+```
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
 
