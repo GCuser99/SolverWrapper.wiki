@@ -1,4 +1,4 @@
-Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in [this discussion here](https://github.com/GCuser99/SolverWarpper/discussions/1). UNDER CONSTRUCTION
+Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in [this discussion here](https://github.com/GCuser99/SolverWrapper/discussions/1). UNDER CONSTRUCTION
 
 ***
 
