@@ -81,11 +81,11 @@ Sub Solve_Portfolio_of_Securities()
     End If
 End Sub
 ```
-**Step 1: Initialize.** The first required step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host worksheet using the Initialize method of the SolvProblem class.
+**Step 1: Initialize.** The first step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host worksheet using the Initialize method of the SolvProblem class. This is a required step.
 
-**Step 2: Define the Objective.** In order to define an optimization problem, it is necessary to generate the Objective Function that is to be maximized or minimized. This is accomplished by defining a single Objective (or Target) cell and Goal Type (Minimize, Maximize, or Target value). This is a required step.
+**Step 2: Define the Objective.** In order to define an optimization problem, it is necessary to generate the Objective Function that is to be maximized or minimized by Solver. This is accomplished by defining a single Objective (or Target) cell and Goal Type (Minimize, Maximize, or Target value). This is a required step.
 
-**Step 3: Define the Decision Variables.** 
+**Step 3: Define the Decision Variable(s).** Decision Variables represent variable cells that are used in computing the formulas in the Objective and Constraint cells. Solver adjusts the value(s) in the Decision variable cell(s) to satisfy the limits on constraint cells and to produce the optimized result for the Objective cell. There can be multiple Decision cells defined with the Add method of the SolvDecisionVars class, but there must be at least one defined for the problem to be valid. Additionally, the Decision cell(s) value(s) can be initialized prior to solving with the Initialize method of the SolvDecisionVars class. This is a required step.
 
 **Step 4: Define the Constraints.**
 
