@@ -160,7 +160,9 @@ End Function
 
 ### Using SolverWrapper Events
 
-An arguably more powerful alternative to the callback function for monitoring optimization progress is through the use of SolverWrapper native events, albeit at the cost of a little more work. Below is an example of how to set up your own event class and connect that to SolverWrapper. In order for SolverWrapper events to be triggered, the EnableEvents property of the SolvSolver class must be set to True, as in the following example:
+An arguably more powerful alternative to the callback function for monitoring optimization progress is through the use of SolverWrapper native events, albeit at the cost of a little more work. Below is an example of how to set up your own event class and connect that to SolverWrapper. 
+
+In order for SolverWrapper events to be triggered, the EnableEvents property of the SolvSolver class must be set to True, as in the following example:
 
 ```vba
     'enable SolverWrapper native events
@@ -175,7 +177,7 @@ An arguably more powerful alternative to the callback function for monitoring op
     
     Problem.SolveIt
 ```
-In order to process the SolverWrapper events, the user should create their own event sink class, such as the one below:
+In order then to process the SolverWrapper events, the user should create their own event sink class, such as the example below:
 ```vba
 'Class Name: SolverEventSink
 '@ModuleDescription "This class is an example of one that would be written by user to trap and process events triggered by the SolvProblem class."
