@@ -39,6 +39,8 @@ For more details on installation, see the [ActiveX DLL FAQ](https://github.com/G
 
 ### Using the VBA code library
 
+As an alternative to referencing the ActiveX DLL, I have provided a [VBA compatible code library](https://github.com/GCuser99/SolverWrapper/tree/main/src/vba). Import (not copy paste!) these into your VBA project. The VBA and DLL versions work exactly the same.
+
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
 
