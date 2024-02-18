@@ -7,7 +7,7 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 1. [Introduction](https://github.com/GCuser99/SolverWrapper/wiki#introduction)
 2. [Using the ActiveX DLL](https://github.com/GCuser99/SolverWrapper/wiki#using-the-activex-dll)
 3. [Using the VBA code library](https://github.com/GCuser99/SolverWrapper/wiki#using-the-vba-code-library)
-4. [A Simple Example](https://github.com/GCuser99/SolverWrapper/wiki#a-simple-example)
+4. [A Walkthrough Example](https://github.com/GCuser99/SolverWrapper/wiki#a-walkthrough-example)
 5. [Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-enhanced-callback)
 6. [Using SolverWrapper Events](https://github.com/GCuser99/SolverWrapper/wiki#using-solverWrapper-events)
 7. [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq)
@@ -26,6 +26,13 @@ This repo offers two compatible solutions for automating Solver via VBA. One con
 ***
 
 ### Using the ActiveX DLL
+This repo includes a 32-/64-bit ActiveX DLL compiled in [twinBASIC](https://twinbasic.com/preview.html), as well as a corresponding Inno installer for installing the ActiveX DLL on your system. Once installed, the SolverWrapper code library can be referenced by your Excel VBA projectsto expose the SolverWrapper object model without having to manage the SolverWrapper source code.
+
+Also of note, is that the DLL was designed so that it can be used without registration, if use of IntelliSense and the Object Browser are not important.
+
+I have also included the twinBASIC source and project files, and the Inno Setup source in case you would like to compile and install from scratch. The DLL can be referenced from within your VBA project
+
+For more details, see the [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq) in this Wiki.
 
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
@@ -35,7 +42,7 @@ This repo offers two compatible solutions for automating Solver via VBA. One con
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
 
-### A Simple Example
+### A Walkthrough Example
 The following example automates solving the problem in SOLVSAMP.XLS on the "Portfolio of Securities" worksheet which is distributed with MS Office Excel and can usually be found in "C:\Program Files\Microsoft Office\root\Office16\SAMPLES". A brief description of the automation code follows.
 
 ```vba
