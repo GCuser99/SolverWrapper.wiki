@@ -87,9 +87,18 @@ End Sub
 
 **Step 3: Define the Decision Variable(s).** Decision Variables represent variable cells that are used in computing the formulas in the Objective and Constraint cells. Solver adjusts the value(s) in the Decision variable cell(s) to satisfy the limits on constraint cells and to produce the optimized result for the Objective cell. There can be multiple Decision cells defined with the Add method of the SolvDecisionVars class, but there must be at least one defined for the problem to be valid. Additionally, the Decision cell(s) value(s) can be initialized prior to solving with the Initialize method of the SolvDecisionVars class. This is a required step.
 
-**Step 4: Define the Constraints.**
+**Step 4: Define the Constraints.** Constraints are logical conditions that a solution to an optimization problem must satisfy. While setting constraints is not required, it is good general practice to apply constraints to each Decision variable in order to narrow the solution space that has to be searched, where possible. Searching an unnecessarily large solution space can be computationally expensive.
 
-**Step 5: Select the Solver Engine.**
+Constraints can also be used to limit what type of value a Decision variable can hold, such as an integer or binary type. SolverWrapper allows constraints to be set using the SolvConstraints class. 
+
+For example, to restrict a Decision variable to be between a value of 0 and 100, a bounded constraint can be applied such as in the example above, where each of the Decision variables must be a number between 0 and 1.
+
+**Step 5: Select the Solver Engine.** Solver has three methods for searching the problem solution space. 
+
+*Generalized Reduced Gradient (GRG) Nonlinear    Use for problems that are smooth nonlinear.
+*LP Simplex    Use for problems that are linear.
+*Evolutionary    Use for problems that are non-smooth.
+
 
 **Step 6: Set the Solver Options.**
 
