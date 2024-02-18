@@ -32,6 +32,52 @@ Welcome to the SolverWrapper Wiki! UNDER CONSTRUCTION
 ***
 
 ### A Simple Example
+The following example automates solving the problem in SOLVSAMP.XLS on the "Portfolio of Securities" worksheet which is distributed with MS Office Excel and can usually be found in "C:\Program Files\Microsoft Office\root\Office16\SAMPLES".
+
+```vba
+Sub Solve_Portfolio_of_Securities()
+    Dim Problem As New SolvProblem
+    Dim ws As Worksheet
+    
+    Set ws = ThisWorkbook.Worksheets("Portfolio of Securities")
+    
+    'initialize the problem by passing a reference to the worksheet of interest
+    Problem.Initialize ws
+    
+    'define the objective cell to be optimized
+    Problem.Objective.Define "E18", slvMaximize
+    
+    'define and initialize the decision cell(s)
+    Problem.DecisionVars.Add "E10:E14"
+    Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
+    
+    'add some constraints
+    Problem.Constraints.AddBounded "E10:E14", 0#, 1#
+    Problem.Constraints.Add "E16", slvEqual, 1#
+    Problem.Constraints.Add "G18", slvLessThanEqual, 0.071
+    
+    'set the solver engine to use
+    Problem.Solver.Method = slvGRG_Nonlinear
+    
+    'set some solver options
+    Problem.Solver.Options.AssumeNonNeg = True
+    Problem.Solver.Options.RandomSeed = 7
+    
+    Problem.Solver.SaveAllTrialSolutions = True
+
+    'solve the optimization problem
+    Problem.SolveIt
+    
+    'save all trial solutions that passed the constraints to the worksheet
+    If Problem.Solver.SaveAllTrialSolutions Then
+        ws.Range("o2:az10000").ClearContents
+        Problem.SaveSolutionsToRange ws.Range("o2"), keepOnlyValid:=True
+    End If
+End Sub
+```
+**Step 1: Initialize.** The first required step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host worksheet using the Initialize method of the SolvProblem class.
+ 
+<img src="https://github.com/GCuser99/SolverWrapper/blob/main/dev/images/portfolio_of_securities.png" alt="EngineeringDesign" width=100% height=100%>
 
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
