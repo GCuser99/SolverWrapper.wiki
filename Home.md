@@ -189,7 +189,7 @@ End Function
 
 An arguably more powerful alternative to the callback function for monitoring optimization progress is through the use of SolverWrapper native events, albeit at the cost of a little more work. There are three native events: ```BeforeSolve``` which fires once before optimization begins, ```ShowTrial``` that fires on each trial solution, and ```AfterSolve``` which fires after optimization is completed. Below is an example of how to set up your own event class and connect that to SolverWrapper. 
 
-In order for SolverWrapper events to be triggered, the EnableEvents property of the SolvSolver class must be set to True, as in the following example:
+In order for SolverWrapper events to be triggered, the EnableEvents property of the SolvSolver class must be set to True, and a user-created event sink instantiated, as in the following example:
 
 ```vba
     'enable SolverWrapper native events
