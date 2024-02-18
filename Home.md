@@ -7,10 +7,11 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 1. [Introduction](https://github.com/GCuser99/SolverWrapper/wiki#introduction)
 2. [Using the ActiveX DLL](https://github.com/GCuser99/SolverWrapper/wiki#using-the-activex-dll)
 3. [Using the VBA code library](https://github.com/GCuser99/SolverWrapper/wiki#using-the-vba-code-library)
-4. [A Walkthrough Example](https://github.com/GCuser99/SolverWrapper/wiki#a-walkthrough-example)
-5. [Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-enhanced-callback)
-6. [Using SolverWrapper Events](https://github.com/GCuser99/SolverWrapper/wiki#using-solverWrapper-events)
-7. [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq)
+4. [Example Test Code](https://github.com/GCuser99/SolverWrapper/wiki#example-test-code)
+5. [A Walkthrough Example](https://github.com/GCuser99/SolverWrapper/wiki#a-walkthrough-example)
+6. [Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-enhanced-callback)
+7. [Using SolverWrapper Events](https://github.com/GCuser99/SolverWrapper/wiki#using-solverWrapper-events)
+8. [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview)
 
@@ -40,6 +41,23 @@ For more details on installation, see the [ActiveX DLL FAQ](https://github.com/G
 ### Using the VBA code library
 
 As an alternative to referencing the ActiveX DLL, I have provided a [VBA compatible code library](https://github.com/GCuser99/SolverWrapper/tree/main/src/vba). Import (not copy paste!) these into your VBA project. The VBA and DLL versions work exactly the same.
+
+[Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
+***
+
+### Example Test Code
+
+A set of example test code modules can be found in the [test folder of the repo](https://github.com/GCuser99/SolverWrapper/tree/main/test). These examples automate solving each of the optimization problems in SOLVSAMP.XLS, which is distributed with MS Office Excel and can be found programmatically in:
+```vba
+Application.LibraryPath & "\..\SAMPLES\SOLVSAMP.XLS"
+```
+...which on many systems resolves to:
+```vba
+C:\Program Files\Microsoft Office\root\Office16\SAMPLES\SOLVSAMP.XLS
+```
+Import these test modules into the sample workbook above, load the [vba source](https://github.com/GCuser99/SolverWrapper/tree/main/src/vba) or set a reference to the [SolverWrapper DLL](https://github.com/GCuser99/SolverWrapper/tree/main/dist) and then save SOLVSAMP.XLS to SOLVSAMP.XLSM.
+
+These examples should solve each problem without modification.
 
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki#table-of-contents)
 ***
