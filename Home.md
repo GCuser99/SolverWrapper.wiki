@@ -127,12 +127,12 @@ The image below shows the result of running the above optimization procedure.
 ```
 
 ```vba
+'Class Name: SolverEventSink
 '@ModuleDescription "This class is an example of one that would be written by user to trap and process events triggered by the SolvProblem class."
 '@folder("SolverWrapper.Examples")
 
 'The EnableEvents property of the SolvSolver class must be set to True to activate SolverWrapper events
 
-'@MemberAttribute VB_VarHelpID, -1
 Private WithEvents oProblem As SolvProblem
 
 Private Sub oProblem_ShowTrial(ByVal reason As Long, ByVal trialNum As Long, stopSolver As Boolean)
