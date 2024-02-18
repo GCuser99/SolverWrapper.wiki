@@ -26,9 +26,9 @@ This repo offers two compatible solutions for automating Solver via VBA. One con
 ***
 
 ### Using the ActiveX DLL
-This repo includes a 32-/64-bit ActiveX DLL compiled in [twinBASIC](https://twinbasic.com/preview.html), as well as a corresponding Inno installer for installing the ActiveX DLL on your system. Once installed, the SolverWrapper code library can be referenced by your Excel VBA projectsto expose the SolverWrapper object model without having to manage the SolverWrapper source code.
+This repo includes a 32-/64-bit ActiveX DLL compiled in [twinBASIC](https://twinbasic.com/preview.html), as well as a corresponding Inno installer for installing the ActiveX DLL on your system. Once installed, the SolverWrapper code library can be referenced by your Excel VBA projects to expose the SolverWrapper object model without having to manage the SolverWrapper source code.
 
-Also of note, is that the DLL was designed so that it can be used without registration, if use of IntelliSense and the Object Browser are not important.
+Also of note is that the DLL was designed so that it can be used without registration, if use of IntelliSense and the Object Browser are not important.
 
 I have also included the twinBASIC source and project files, and the Inno Setup source in case you would like to compile and install from scratch. The DLL can be referenced from within your VBA project
 
