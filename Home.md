@@ -79,7 +79,7 @@ End Sub
 ```
 **Step 1: Initialize.** The first required step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host worksheet using the Initialize method of the SolvProblem class.
 
-**Step 2: Define the Objective.** 
+**Step 2: Define the Objective.** In order to define an optimization problem, it is necessary to generate the Objective Function that is to be maximized or minimized. This is accomplished by defining a single Objective (or Target) cell and Goal Type (Minimize, Maximize, or Target value). This is a required step.
 
 **Step 3: Define the Decision Variables.** 
 
