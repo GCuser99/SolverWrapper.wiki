@@ -169,7 +169,7 @@ In order for SolverWrapper events to be triggered, the EnableEvents property of 
     Problem.Solver.EnableEvents = True
 
     If Problem.Solver.EnableEvents Then
-        'connect-up native events processing class
+        'connect-up user-created events processing class
         Dim eventSink As SolverEventSink
         Set eventSink = New SolverEventSink
         Set eventSink.Problem = Problem
