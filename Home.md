@@ -93,12 +93,11 @@ Constraints can also be used to limit what type of value a Decision variable can
 
 For example, to restrict a Decision variable to be between a value of 0 and 100, a bounded constraint can be applied such as in the example above, where each of the Decision variables must be a number between 0 and 1.
 
-**Step 5: Select the Solver Engine.** Solver has three methods for searching the problem solution space. 
+**Step 5: Select the Solver Engine.** Solver has three methods for searching the problem solution space. You select which based on the nature of the optimization problem. While the details of each method are beyond the scope of this Wiki, general advice in choosing which to use is as follows:
 
-*Generalized Reduced Gradient (GRG) Nonlinear    Use for problems that are smooth nonlinear.
-*LP Simplex    Use for problems that are linear.
-*Evolutionary    Use for problems that are non-smooth.
-
+* Generalized Reduced Gradient (GRG) Nonlinear: Use for problems that are smooth nonlinear (default).
+* LP Simplex: Use for problems that are linear.
+* Evolutionary: Use for problems that are non-smooth.
 
 **Step 6: Set the Solver Options.**
 
