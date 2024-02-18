@@ -11,9 +11,10 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 5. [A Walkthrough Example](https://github.com/GCuser99/SolverWrapper/wiki#a-walkthrough-example)
 6. [Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki#using-the-enhanced-callback)
 7. [Using SolverWrapper Events](https://github.com/GCuser99/SolverWrapper/wiki#using-solverWrapper-events)
-8. [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq)
 
 [Appendix: Object Model Overview](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview)
+
+[Appendix: ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq)
 
 ***
 
