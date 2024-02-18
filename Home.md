@@ -32,7 +32,7 @@ Welcome to the SolverWrapper Wiki! UNDER CONSTRUCTION
 ***
 
 ### A Simple Example
-The following example automates solving the problem in SOLVSAMP.XLS on the "Portfolio of Securities" worksheet which is distributed with MS Office Excel and can usually be found in "C:\Program Files\Microsoft Office\root\Office16\SAMPLES".
+The following example automates solving the problem in SOLVSAMP.XLS on the "Portfolio of Securities" worksheet which is distributed with MS Office Excel and can usually be found in "C:\Program Files\Microsoft Office\root\Office16\SAMPLES". A brief description of the automation code follows.
 
 ```vba
 Sub Solve_Portfolio_of_Securities()
@@ -43,31 +43,31 @@ Sub Solve_Portfolio_of_Securities()
     
     Set ws = ThisWorkbook.Worksheets("Portfolio of Securities")
     
-    'initialize the problem by passing a reference to the worksheet of interest
+    'Step 1: initialize the problem by passing a reference to the worksheet of interest
     Problem.Initialize ws
     
-    'define the objective cell to be optimized
+    'Step 2: define the objective cell to be optimized
     Problem.Objective.Define "E18", slvMaximize
     
-    'define and initialize the decision cell(s)
+    'Step 3: define and initialize the decision cell(s)
     Problem.DecisionVars.Add "E10:E14"
     Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
     
-    'add some constraints
+    'Step 4: add some constraints
     Problem.Constraints.AddBounded "E10:E14", 0#, 1#
     Problem.Constraints.Add "E16", slvEqual, 1#
     Problem.Constraints.Add "G18", slvLessThanEqual, 0.071
     
-    'set the solver engine to use
+    'Step 5: set the solver engine to use
     Problem.Solver.Method = slvGRG_Nonlinear
     
-    'set some solver options
+    'Step 6: set some solver options
     Problem.Solver.Options.AssumeNonNeg = True
     Problem.Solver.Options.RandomSeed = 7
     
     Problem.Solver.SaveAllTrialSolutions = True
 
-    'solve the optimization problem
+    'Step 7: solve the optimization problem
     Problem.SolveIt
     
     'save all trial solutions that passed the constraints to the worksheet
@@ -78,6 +78,18 @@ Sub Solve_Portfolio_of_Securities()
 End Sub
 ```
 **Step 1: Initialize.** The first required step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host worksheet using the Initialize method of the SolvProblem class.
+
+**Step 2: Define the Objective.** 
+
+**Step 3: Define the Decision Variables.** 
+
+**Step 4: Define the Constraints.**
+
+**Step 5: Select the Solver Engine.**
+
+**Step 6: Set the Solver Options.**
+
+**Step 7: Solve the Problem.**
  
 <img src="https://github.com/GCuser99/SolverWrapper/blob/main/dev/images/portfolio_of_securities.png" alt="EngineeringDesign" width=100% height=100%>
 
