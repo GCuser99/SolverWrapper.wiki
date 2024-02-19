@@ -209,7 +209,7 @@ In order for SolverWrapper events to be triggered, the EnableEvents property of 
 ```
 In order then to process the SolverWrapper events, the user should create their own event sink class, such as the example below:
 ```vba
-'Class Name: SolverEventSink
+'Class Name: SolverEventSink (user preference)
 '@ModuleDescription "This class is an example of one that would be written by user to trap and process events triggered by the SolvProblem class."
 '@folder("SolverWrapper.Examples")
 
