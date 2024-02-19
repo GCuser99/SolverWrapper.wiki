@@ -58,7 +58,7 @@ Application.LibraryPath & "\..\SAMPLES\SOLVSAMP.XLS"
 ```vba
 C:\Program Files\Microsoft Office\root\Office16\SAMPLES\SOLVSAMP.XLS
 ```
-Import these test modules into the sample workbook above, load the [SolverWrapper VBA source](https://github.com/GCuser99/SolverWrapper/tree/main/src/vba) or set a reference to the [SolverWrapper DLL](https://github.com/GCuser99/SolverWrapper/tree/main/dist) and then save SOLVSAMP.XLS to SOLVSAMP.XLSM.
+Import these test modules into the sample Workbook above, load the [SolverWrapper VBA source](https://github.com/GCuser99/SolverWrapper/tree/main/src/vba) or set a reference to the [SolverWrapper DLL](https://github.com/GCuser99/SolverWrapper/tree/main/dist) and then save SOLVSAMP.XLS to SOLVSAMP.XLSM.
 
 These examples should solve each problem without modification.
 
@@ -66,7 +66,7 @@ These examples should solve each problem without modification.
 ***
 
 ### A Walkthrough Example
-The following example automates solving the problem in SOLVSAMP.XLS on the "Portfolio of Securities" worksheet which is distributed with MS Office Excel and can usually be found in "C:\Program Files\Microsoft Office\root\Office16\SAMPLES". A brief description of the automation code follows.
+The following example automates solving the problem in SOLVSAMP.XLS (discussed above) on the "Portfolio of Securities" worksheet. A brief description of the automation code follows.
 
 ```vba
 Sub Solve_Portfolio_of_Securities()
@@ -111,7 +111,7 @@ Sub Solve_Portfolio_of_Securities()
     End If
 End Sub
 ```
-**Step 1: Initialize.** The first step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host worksheet using the Initialize method of the SolvProblem class. This is a required step.
+**Step 1: Initialize.** The first step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host Worksheet using the Initialize method of the SolvProblem class. This is a required step.
 
 **Step 2: Define the Objective.** In order to define an optimization problem, it is necessary to generate the Objective Function that is to be maximized or minimized by Solver. This is accomplished by defining a single Objective (or Target) cell and Goal Type (Minimize, Maximize, or Target value). This is a required step.
 
