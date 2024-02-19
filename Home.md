@@ -121,7 +121,7 @@ End Sub
 
 Constraints can also be used to limit what type of value a Decision variable can hold, such as an integer or binary type. SolverWrapper allows constraints to be set using the SolvConstraints class. 
 
-For example, to restrict a Decision variable to be between a value of 0 and 100, a bounded constraint can be applied such as in the example above, where each of the Decision variables must be a number between 0 and 1.
+For example, to restrict a Decision variable to be between a value of 0 and 1, a bounded constraint can be applied such as in the example above.
 
 **Step 5: Select the Solver Engine.** Solver has three methods for searching the problem solution space. You select which based on the nature of the optimization problem. While the details of each method are beyond the scope of this Wiki, general advice in choosing which to use is as follows:
 
