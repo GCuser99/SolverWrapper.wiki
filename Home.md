@@ -111,15 +111,15 @@ Sub Solve_Portfolio_of_Securities()
     End If
 End Sub
 ```
-**Step 1: Initialize.** The first step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host Worksheet using the Initialize method of the SolvProblem class. This is a required step.
+**Step 1: Initialize.** The first step in setting up a Solver optimization problem is to initialize SolverWrapper by passing a reference of the host Worksheet using the Initialize method of the ```SolvProblem``` class. This is a required step.
 
 **Step 2: Define the Objective.** In order to define an optimization problem, it is necessary to generate the Objective Function that is to be maximized or minimized by Solver. This is accomplished by defining a single Objective (or Target) cell and Goal Type (Minimize, Maximize, or Target value). This is a required step.
 
-**Step 3: Define the Decision Variable(s).** Decision Variables represent variable cells that are used in computing the formulas in the Objective and Constraint cells. Solver adjusts the value(s) in the Decision variable cell(s) to satisfy the limits on constraint cells and to produce the optimized result for the Objective cell. There can be multiple Decision cells defined with the Add method of the SolvDecisionVars class, but there must be at least one defined for the problem to be valid. Additionally, the Decision cell(s) value(s) can be initialized prior to solving with the Initialize method of the SolvDecisionVars class. This is a required step.
+**Step 3: Define the Decision Variable(s).** Decision Variables represent variable cells that are used in computing the formulas in the Objective and Constraint cells. Solver adjusts the values in the Decision variable cells to satisfy the limits on constraint cells and to produce the optimized result for the Objective cell. There can be multiple Decision cells defined with the Add method of the ```SolvDecisionVars``` class, but there must be at least one defined for the problem to be valid. Additionally, the Decision cells values can be initialized prior to solving with the ```Initialize``` method of the ```SolvDecisionVars``` class. This is a required step.
 
 **Step 4: Define the Constraints.** Constraints are logical conditions that a solution to an optimization problem must satisfy. While setting constraints is not required, it is good general practice to apply constraints to each Decision variable in order to narrow the solution space that has to be searched, where possible. Searching an unnecessarily large solution space can be computationally expensive.
 
-Constraints can also be used to limit what type of value a Decision variable can hold, such as an integer or binary type. SolverWrapper allows constraints to be set using the SolvConstraints class. 
+Constraints can also be used to limit what type of value a Decision variable can hold, such as an integer or binary type. SolverWrapper allows constraints to be set using the ```SolvConstraints``` class. 
 
 For example, to restrict a Decision variable to be between a value of 0 and 1, a bounded constraint can be applied such as in the example above.
 
@@ -131,9 +131,9 @@ For example, to restrict a Decision variable to be between a value of 0 and 1, a
 
 **Step 6: Set the Solver Options.** Solver has many optional settings that affect the Solver search, such as convergence criteria, the degree of precision to match constraints, etc. For more info, see the [SolvOptions class](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#solvoptions) in the [Object Model Overview](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview).
 
-**Step 7: Solve the Problem.** Finally, after defining the problem by setting the Objective, Decision Variables, and Constraints, and then selecting the Solver Engine and Options the optimization can be solved via the SolveIt method of the SolvProblem class. The Excel status bar will show progress and a a final status message.
+**Step 7: Solve the Problem.** Finally, after defining the problem by setting the Objective, Decision Variables, and Constraints, and then selecting the Solver Engine and Options the optimization can be solved via the ```SolveIt``` method of the ```SolvProblem``` class. The Excel status bar will show progress and a a final status message.
 
-**Step 8: Post-Processing.** If the user tells SolverWrapper to save all trial solutions, as shown in the above example by setting the SaveAllTrialSolutions property to True, then those solutions can be saved to an array or a worksheet Range for further analysis.
+**Step 8: Post-Processing.** If the user tells SolverWrapper to save all trial solutions, as shown in the above example by setting the ```SaveAllTrialSolutions``` property to True, then those solutions can be saved to an array or a worksheet Range for further analysis.
 
 The image below shows the result of running the above optimization procedure.
 <img src="https://github.com/GCuser99/SolverWrapper/blob/main/dev/images/portfolio_of_securities.png" alt="EngineeringDesign" width=100% height=100%>
@@ -192,7 +192,7 @@ End Function
 
 An arguably more powerful alternative to the callback function for monitoring optimization progress is through the use of SolverWrapper native events, albeit at the cost of a little more work. There are three native events: ```BeforeSolve``` which fires once before optimization begins, ```ShowTrial``` that fires on each trial solution, and ```AfterSolve``` which fires after optimization is completed. Below is an example of how to set up your own event class and connect that to SolverWrapper. 
 
-In order for SolverWrapper events to be triggered, the EnableEvents property of the SolvSolver class must be set to True, and a user-created event sink instantiated, as in the following example:
+In order for SolverWrapper events to be triggered, the ```EnableEvents``` property of the ```SolvSolver``` class must be set to True, and a user-created event sink instantiated, as in the following example:
 
 ```vba
     'enable SolverWrapper native events
