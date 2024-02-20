@@ -1,5 +1,6 @@
 Below is an overview of the SolverWrapper Object Model. See the [Wiki Home](https://github.com/GCuser99/SolverWrapper/wiki) for usage topics.
  
+|ClassFactory|New_SolvProblem|Instantiates a SolvProblem object|
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
 ***
@@ -70,7 +71,7 @@ A class to set Solver Options. Example usage:
 |SolvOptions|MaxTimeNoImp|When the Evolutionary Solving method is used, the maximum amount of time (in seconds) Solver will continue solving without finding significantly improved solutions to add to the population. The value must be a positive integer.|
 |SolvOptions|MultiStart|True to have Solver use multistart method for global optimization with the GRG Nonlinear Solving method, when SolverSolve is called.  False to have Solver run the GRG Solving method only once, without multistart, when SolverSolve is called.|
 |SolvOptions|MutationRate|A number between 0 (zero) and 1 that specifies the rate at which the Evolutionary Solving method will make mutations to existing population members.  A higher Mutation rate tends to increase the diversity of the population, and may yield better solutions.|
-|SolvOptions|PopulationSize|In the Population Size box, type the number of different starting points (values for the decision variables) you want the multistart method to consider. The minimum population size is 10; if you supply a value less than 10 in this box, or leave it blank, the multistart method uses a population size of 10 times the number of decision variables, but no more than 200.|
+|SolvOptions|PopulationSize|The number of different starting points (values for the decision variables) you want the multistart method to consider. The minimum population size is 10; if you supply a value less than 10, or leave it blank, the multistart method uses a population size of 10 times the number of decision variables, but no more than 200.|
 |SolvOptions|Precision|A number between 0 (zero) and 1 that specifies the precision with which constraints (including integer constraints) must be satisfied. The default precision is 0.000001. A smaller number of decimal places (for example, 0.0001) indicates a lower degree of precision. In general, the higher the degree of precision you specify (the smaller the number), the more time Solver will take to reach solutions.|
 |SolvOptions|RandomSeed|A positive integer specifies a fixed seed for the random number generator used by the Evolutionary Solving method and the GRG Nonlinear multistart method for global optimization.  This means that Solver will find the same solution each time it is run on a model that has not changed.  A zero value specifies that Solver should use a different seed for the random number generator each time it runs, which may yield different solutions each time it is run on a model that has not changed.|
 |SolvOptions|RequireBounds|True to cause the Evolutionary Solving method and the multistart method to return immediately from a call to SolveIt with a value of 18 if any of the variables do not have both lower and upper bounds defined.  False to have these methods attempt to solve the problem without bounds on all of the variables.|
@@ -103,7 +104,6 @@ Dim problem as New SolvProblem
 |SolvProblem|ShowTrial|Fires on each solution trial iteration to allow user to perform intermediate processing.|
 |SolvProblem|SolveIt|Solves the currently defined problem. Returns the Solver result code.|
 |SolvProblem|Solver|Exposes the Solver object.|
-|SolvProblem|SolverCodeToString|Returns the string message associated with the Solver code returned by SolveIt method.|
 |SolvProblem|SolverSheet|Returns a reference to the current problem Worksheet|
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
@@ -115,6 +115,7 @@ A class to manage Solver Engine and Options.
 | ---------------- | ------------- | ------------- |
 |SolvSolver|EnableEvents|Enables the ShowTrial, BeforeSolve, AfterSolve events of the SolvProblem class (default = False).|
 |SolvSolver|Method|Sets/Gets the solver method (engine) to use to solve the problem.|
+|SolvSolver|MsgCodeToString|Returns the string message associated with the Solver code returned by SolveIt method.|
 |SolvSolver|Options|Exposes the Solver Options object.|
 |SolvSolver|Reset|Resets all Option values to defaults.|
 |SolvSolver|SaveAllTrialSolutions|Sets whether all intermediate solutions attempted should be saved - see GetAllSolutions to return solution array.|
