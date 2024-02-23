@@ -1,5 +1,15 @@
 Below is an overview of the SolverWrapper Object Model. See the [Wiki Home](https://github.com/GCuser99/SolverWrapper/wiki) for usage topics.
  
+***
+### ClassFactory
+This class is used for object instantiation when referencing SolverWrapper externally from another code project. It is not needed if referencing SolverWrapper from within the same project or when using the [twinBASIC](https://twinbasic.com/) ActiveX DLL solution. Example usage:
+```vba
+Dim problem As SolverWrapper.SolvProblem
+Set problem = SolverWrapper.New_SolvProblem
+```
+ 
+| Class  | Method/Property |Description|
+| ---------------- | ------------- | ------------- |
 |ClassFactory|New_SolvProblem|Instantiates a SolvProblem object|
  
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
@@ -7,6 +17,8 @@ Below is an overview of the SolverWrapper Object Model. See the [Wiki Home](http
 ### SolvConstraints
 A class to set/manage Solver constraints. Example usage: 
 ```vba
+…
+Problem.Constraints.Add "B14:G14", slvGreaterThanEqual, 0
 ...
 ```
  
@@ -26,6 +38,12 @@ A class to set/manage Solver constraints. Example usage:
 ***
 ### SolvDecisionVars
 A class to define the Decision variable, i.e. the cells that are changed in order to satisfy the Objective. Example usage:
+```vba
+…
+Problem.DecisionVars.Add "E10:E14"
+Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
+…
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
@@ -41,6 +59,8 @@ A class to define the Decision variable, i.e. the cells that are changed in orde
 ### SolvObjective
 A class to define the Solver Objective function. Example usage: 
 ```vba
+…
+Problem.Objective.Define "E18", slvMaximize
 ...
 ```
  
@@ -54,6 +74,9 @@ A class to define the Solver Objective function. Example usage:
 ### SolvOptions
 A class to set Solver Options. Example usage: 
 ```vba
+…
+Problem.Solver.Options.AssumeNonNeg = False
+Problem.Solver.Options.RandomSeed = 7
 ...
 ```
  
@@ -86,7 +109,12 @@ A class to set Solver Options. Example usage:
 ### SolvProblem
 The main class to define the Solver problem, including Objective, Decision Variables, and Constraints. Example usage:
 ```vba
-Dim problem as New SolvProblem
+Dim problem as SolvProblem
+Dim ws as Worksheet
+Set ws = ActiveWorkbook.Worksheets("my worksheet")
+Set Problem = New SolvProblem
+Problem.Initialize ws
+...
 ```
  
 | Class  | Method/Property |Description|
@@ -110,6 +138,11 @@ Dim problem as New SolvProblem
 ***
 ### SolvSolver
 A class to manage Solver Engine and Options.
+```vba
+…
+Problem.Solver.Method = slvGRG_Nonlinear
+…
+```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
