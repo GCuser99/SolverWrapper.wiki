@@ -70,46 +70,46 @@ The following example automates solving the problem in SOLVSAMP.XLS (discussed a
 
 ```vba
 Sub Solve_Portfolio_of_Securities()
-    Dim Problem As SolvProblem
+    Dim problem As SolvProblem
     Dim ws As Worksheet
 
-    Set Problem = New SolvProblem
+    Set problem = New SolvProblem
     
     Set ws = ThisWorkbook.Worksheets("Portfolio of Securities")
     
     'Step 1: initialize the problem by passing a reference to the worksheet of interest
-    Problem.Initialize ws
+    problem.Initialize ws
     
     'Step 2: define the objective cell to be optimized
-    Problem.Objective.Define "E18", slvMaximize
+    problem.Objective.Define "E18", slvMaximize
     
     'Step 3: define and initialize the decision cell(s)
-    Problem.DecisionVars.Add "E10:E14"
-    Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
+    problem.DecisionVars.Add "E10:E14"
+    problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
     
     'Step 4: define the constraints
-    With Problem.Constraints
+    With problem.Constraints
         .AddBounded "E10:E14", 0#, 1#
         .Add "E16", slvEqual, 1#
         .Add "G18", slvLessThanEqual, 0.071
     End With
     
     'Step 5: set the solver engine to use
-    Problem.Solver.Method = slvGRG_Nonlinear
+    problem.Solver.Method = slvGRG_Nonlinear
     
     'Step 6: set some solver options
-    Problem.Solver.Options.AssumeNonNeg = True
-    Problem.Solver.Options.RandomSeed = 7
+    problem.Solver.Options.AssumeNonNeg = True
+    problem.Solver.Options.RandomSeed = 7
     
-    Problem.Solver.SaveAllTrialSolutions = True
+    problem.Solver.SaveAllTrialSolutions = True
 
     'Step 7: solve the optimization problem
-    Problem.SolveIt
+    problem.SolveIt
     
     'Step 8: save all trial solutions that passed the constraints to the worksheet for post-processing analysis
-    If Problem.Solver.SaveAllTrialSolutions Then
+    If problem.Solver.SaveAllTrialSolutions Then
         ws.Range("o2:az10000").ClearContents
-        Problem.SaveSolutionsToRange ws.Range("o2"), keepOnlyValid:=True
+        problem.SaveSolutionsToRange ws.Range("o2"), keepOnlyValid:=True
     End If
 End Sub
 ```
@@ -198,16 +198,16 @@ In order for SolverWrapper events to be triggered, the ```EnableEvents``` proper
 
 ```vba
     'enable SolverWrapper native events
-    Problem.Solver.EnableEvents = True
+    problem.Solver.EnableEvents = True
 
-    If Problem.Solver.EnableEvents Then
+    If problem.Solver.EnableEvents Then
         'connect-up user-created events processing class
         Dim eventSink As SolverEventSink
         Set eventSink = New SolverEventSink
-        Set eventSink.Problem = Problem
+        Set eventSink.Problem = problem
     End If
     
-    Problem.SolveIt
+    problem.SolveIt
 ```
 In order then to process the SolverWrapper events, the user should create their own event sink class, such as the example below:
 ```vba
