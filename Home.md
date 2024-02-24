@@ -87,10 +87,12 @@ Sub Solve_Portfolio_of_Securities()
     Problem.DecisionVars.Add "E10:E14"
     Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
     
-    'Step 4: add some constraints
-    Problem.Constraints.AddBounded "E10:E14", 0#, 1#
-    Problem.Constraints.Add "E16", slvEqual, 1#
-    Problem.Constraints.Add "G18", slvLessThanEqual, 0.071
+    'Step 4: define the constraints
+    With Problem.Constraints
+        .AddBounded "E10:E14", 0#, 1#
+        .Add "E16", slvEqual, 1#
+        .Add "G18", slvLessThanEqual, 0.071
+    End With
     
     'Step 5: set the solver engine to use
     Problem.Solver.Method = slvGRG_Nonlinear
