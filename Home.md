@@ -121,9 +121,7 @@ End Sub
 
 **Step 4: Define the Constraints.** Constraints are logical conditions that a solution to an optimization problem must satisfy. While setting constraints is not required, it is generally a good practice to apply constraint(s) to each Decision variable in order to narrow the solution space that has to be searched, where possible. Searching an unnecessarily large solution space can be computationally wasteful and expensive. In fact, if using the Evolutionary solver engine, each Decision variable is required to have both low and high bound constraints.
 
-Constraints can also be used to limit what type of value a Decision variable can hold, such as an Integer or Binary (0 or 1) type. SolverWrapper allows constraints to be set using the ```SolvConstraints``` class. 
-
-For example, to restrict a Decision variable to be between a value of 0 and 1, a bounded constraint can be applied such as in the example above.
+Constraints can also be used to limit what type of value a Decision variable can hold, such as an Integer or Binary (0 or 1) type. SolverWrapper exposes the ```SolvConstraints``` class to set and manage constraints. 
 
 **Step 5: Select the Solver Engine.** Solver has three methods for searching the problem solution space. You select which based on the nature of the optimization problem. While the details of each method are beyond the scope of this Wiki, general advice in choosing which to use is as follows:
 
