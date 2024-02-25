@@ -99,8 +99,7 @@ Sub Solve_Portfolio_of_Securities()
     'Step 5: set the solver engine to use
     oProblem.Solver.Method = slvGRG_Nonlinear
     
-    'Step 6: set some solver options
-    oProblem.Solver.Options.AssumeNonNeg = True
+    'Step 6: set solver options
     oProblem.Solver.Options.RandomSeed = 7
     
     oProblem.Solver.SaveAllTrialSolutions = True
