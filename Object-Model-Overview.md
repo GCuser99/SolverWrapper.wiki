@@ -17,9 +17,7 @@ Set problem = SolverWrapper.New_SolvProblem
 ### SolvConstraints
 A class to set/manage Solver constraints. Example usage: 
 ```vba
-…
 Problem.Constraints.Add "B14:G14", slvGreaterThanEqual, 0
-...
 ```
  
 | Class  | Method/Property |Description|
@@ -39,15 +37,13 @@ Problem.Constraints.Add "B14:G14", slvGreaterThanEqual, 0
 ### SolvDecisionVars
 A class to define the Decision variable, i.e. the cells that are changed in order to satisfy the Objective. Example usage:
 ```vba
-…
 Problem.DecisionVars.Add "E10:E14"
 Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
-…
 ```
  
 | Class  | Method/Property |Description|
 | ---------------- | ------------- | ------------- |
-|SolvDecisionVars|Add|Adds a cell or range of cells that will be changed to achieve desired result in the target (objective) cell.|
+|SolvDecisionVars|Add|Adds a cell(s) range that will be changed to achieve the desired result in the Objective cell - limited to 200 cells.|
 |SolvDecisionVars|CellRange|Gets the Decision variable cell range.|
 |SolvDecisionVars|Count|Gets the total number of Decision variables.|
 |SolvDecisionVars|Initialize|Initializes Decision Variables to user-specified values - can be a constant to assign to all, or a list of values to assign to each variable.|
@@ -59,9 +55,7 @@ Problem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
 ### SolvObjective
 A class to define the Solver Objective function. Example usage: 
 ```vba
-…
 Problem.Objective.Define "E18", slvMaximize
-...
 ```
  
 | Class  | Method/Property |Description|
@@ -74,10 +68,8 @@ Problem.Objective.Define "E18", slvMaximize
 ### SolvOptions
 A class to set Solver Options. Example usage: 
 ```vba
-…
 Problem.Solver.Options.AssumeNonNeg = False
 Problem.Solver.Options.RandomSeed = 7
-...
 ```
  
 | Class  | Method/Property |Description|
@@ -114,7 +106,6 @@ Dim ws as Worksheet
 Set ws = ActiveWorkbook.Worksheets("my worksheet")
 Set Problem = New SolvProblem
 Problem.Initialize ws
-...
 ```
  
 | Class  | Method/Property |Description|
@@ -139,9 +130,7 @@ Problem.Initialize ws
 ### SolvSolver
 A class to manage Solver Engine and Options.
 ```vba
-…
 Problem.Solver.Method = slvGRG_Nonlinear
-…
 ```
  
 | Class  | Method/Property |Description|
