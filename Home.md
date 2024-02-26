@@ -144,7 +144,7 @@ The image below shows the result of running the above optimization procedure.
 
 ### Using the Enhanced Callback
 
-Just as with the Solver Add-in, SolverWrapper allows one to monitor the optimization progress through a callback function. However, SolverWrapper improves on this by not only passing the callback trigger reason, but also passing the trial number and the parent ```SolvProblem``` object for programming convenience. In order to activate the callback, one must set the following before running the ```SolveIt``` method:
+Just as with the Solver Add-in, SolverWrapper allows for monitoring the optimization progress through a callback function. However, SolverWrapper improves on this by not only passing the callback trigger reason, but also passing the trial number and the parent ```SolvProblem``` object for programming convenience. In order to activate the callback, one must set the following before running the ```SolveIt``` method:
 ```vba
     'pass the name of the user-defined callback function
     oProblem.Solver.UserCallbackMacroName = "ShowTrial" 'assumes ShowTrial function resides in ThisWorkbook
