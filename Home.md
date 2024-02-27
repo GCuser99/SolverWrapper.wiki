@@ -85,7 +85,7 @@ Sub Solve_Portfolio_of_Securities()
     'Step 2: define the objective cell to be optimized
     oProblem.Objective.Define "E18", slvMaximize
     
-    'Step 3: define and initialize the decision cell(s)
+    'Step 3: add and initialize the decision cell(s)
     oProblem.DecisionVars.Add "E10:E14"
     oProblem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
     
