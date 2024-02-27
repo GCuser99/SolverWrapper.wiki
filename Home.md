@@ -89,7 +89,7 @@ Sub Solve_Portfolio_of_Securities()
     oProblem.DecisionVars.Add "E10:E14"
     oProblem.DecisionVars.Initialize 0.2, 0.2, 0.2, 0.2, 0.2
     
-    'Step 4: define the constraints
+    'Step 4: set the constraints
     With oProblem.Constraints
         .AddBounded "E10:E14", 0#, 1#
         .Add "E16", slvEqual, 1#
@@ -118,9 +118,9 @@ End Sub
 
 **Step 2: Define the Objective.** An important component to an optimization problem is the Objective Function that is to be maximized or minimized by Solver. This is accomplished by defining a single Objective (or Target) cell and Goal Type (Minimize, Maximize, or Target value). This step is required.
 
-**Step 3: Define the Decision Variable(s).** Decision Variables represent variable cells that are used in computing the formulas in the Objective and Constraint cells. Solver adjusts the values in the Decision variable cells to satisfy the limits on constraint cells and to produce the optimized result for the Objective cell. There can be multiple Decision cells defined with the ```Add``` method of the ```SolvDecisionVars``` class, but there must be at least one defined for the problem to be valid. Additionally, the Decision cells can be initialized with reasonable guess values prior to solving with the ```Initialize``` method of the ```SolvDecisionVars``` class. This is a required step.
+**Step 3: Add the Decision Variable(s).** Decision Variables represent variable cells that are used in computing the formulas in the Objective and Constraint cells. Solver adjusts the values in the Decision variable cells to satisfy the limits on constraint cells and to produce the optimized result for the Objective cell. There can be multiple Decision cells defined with the ```Add``` method of the ```SolvDecisionVars``` class, but there must be at least one defined for the problem to be valid. Additionally, the Decision cells can be initialized with reasonable guess values prior to solving with the ```Initialize``` method of the ```SolvDecisionVars``` class. This is a required step.
 
-**Step 4: Define the Constraints.** Constraints are logical conditions that a solution to an optimization problem must satisfy. While setting constraints is not required, it is generally a good practice to apply constraint(s) to each Decision variable in order to narrow the solution space that has to be searched, where possible. Searching an unnecessarily large solution space can be computationally wasteful and expensive. In fact, if using the Evolutionary solver engine, each Decision variable is required to have both low- and high-bound constraints.
+**Step 4: Set the Constraints.** Constraints are logical conditions that a solution to an optimization problem must satisfy. While setting constraints is not required, it is generally a good practice to apply constraint(s) to each Decision variable in order to narrow the solution space that has to be searched, where possible. Searching an unnecessarily large solution space can be computationally wasteful and expensive. In fact, if using the Evolutionary solver engine, each Decision variable is required to have both low- and high-bound constraints.
 
 Constraints can also be used to limit what type of value a Decision variable can hold, such as an Integer or Binary (0 or 1) type. SolverWrapper exposes the ```SolvConstraints``` class to set and manage constraints. 
 
