@@ -128,7 +128,7 @@ Problem.Initialize ws
 [Back to Top](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#)
 ***
 ### SolvSolver
-A class to manage Solver Engine and Options.
+A class to manage Solver Engine and Options. Example usage:
 ```vba
 Problem.Solver.Method = slvGRG_Nonlinear
 ```
