@@ -1,8 +1,9 @@
 ### SolverWrapper Wiki
 
+* \[\[Home]]
+
 **How-to Topics**
 
-* \[\[Home]]
 * \[\[Introduction]]
 * \[\[Choose Your Solution]]
 * \[\[Example Test Code]]
