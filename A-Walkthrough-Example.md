@@ -67,4 +67,4 @@ Constraints can also be used to limit what type of value a Decision variable can
 **Step 8: Post-Processing.** If the user tells SolverWrapper to save all trial solutions, as shown in the above example by setting the ```SaveAllTrialSolutions``` property to True, then those solutions can be saved to an array or a worksheet Range for further analysis.
 
 The image below shows the result of running the above optimization procedure.
-<img src="https://github.com/GCuser99/SolverWrapper.wiki/img/portfolio_of_securities.png" alt="EngineeringDesign" width=100% height=100%>
+<img src="img/portfolio_of_securities.png" alt="EngineeringDesign" width=100% height=100%>
