@@ -5,7 +5,9 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 ### Table of Contents
 
 [[Home]]
+
 [[Introduction]]
+
 [[Choose Your Solution]]
 [[Example Test Code]]
 [[A Walkthrough Example]]
