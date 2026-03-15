@@ -1,6 +1,6 @@
 ### SolverWrapper Wiki
 
-**Getting Started**
+**How-to Topics**
 
 * \[\[Home]]
 * \[\[Introduction]]
@@ -20,3 +20,4 @@
 * \[\[SolvOptions]]
 * \[\[SolvProblem]]
 * \[\[SolvSolver]]
+
