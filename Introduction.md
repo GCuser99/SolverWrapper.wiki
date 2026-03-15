@@ -4,7 +4,7 @@ This repo offers two compatible solutions for automating Solver via VBA. One con
 
 These unique solutions control Solver by communicating directly with the SOLVER32.DLL, thus circumventing the SOLVER Add-in, and eliminating having to ensure that the Add-in has been loaded into Excel. Another advantage is that we can rewrite the user-DLL interface to add improvements such as a more flexible and easier to understand Object Model, an enhanced Solver callback protocol, and an event-model for monitoring optimization progress.
 
-## Next Topic
+### Next Topic
 
 
 
