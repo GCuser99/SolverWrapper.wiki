@@ -4,32 +4,20 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 
 ### How-To Topics
 
-1. [[Introduction]]
-
-1. [[Choose Your Solution]]
-
-1. [[Example Test Code]]
-
-1. [[A Walkthrough Example]]
-
-1. [[Using the Enhanced Callback]]
-
-1. [[Using SolverWrapper Events]]
-
-1. [[ActiveX DLL FAQ]]
+* [[Introduction]]
+* [[Choose Your Solution]]
+* [[Example Test Code]]
+* [[A Walkthrough Example]]
+* [[Using the Enhanced Callback]]
+* [[Using SolverWrapper Events]]
+* [[ActiveX DLL FAQ]]
 
 ### Object Model Overview
 
-1. [[ClassFactory]]
-
-1. [[SolvConstraints]]
-
-1. [[SolvDecisionVars]]
-
-1. [[SolvObjective]]
-
-1. [[SolvOptions]]
-
-1. [[SolvProblem]]
-
-1. [[SolvSolver]]
+* [[ClassFactory]]
+* [[SolvConstraints]]
+* [[SolvDecisionVars]]
+* [[SolvObjective]]
+* [[SolvOptions]]
+* [[SolvProblem]]
+* [[SolvSolver]]
