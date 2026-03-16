@@ -1,11 +1,13 @@
 Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in [this discussion here](https://github.com/GCuser99/SolverWrapper/discussions/2).
 
 ***
-
-### How-To Topics
+### Getting Started
 
 * [[Introduction]]
 * [[Choose Your Solution]]
+
+### How-To Topics
+
 * [[Sample Test Code]]
 * [[A Walkthrough Example]]
 * [[Using the Enhanced Callback]]
