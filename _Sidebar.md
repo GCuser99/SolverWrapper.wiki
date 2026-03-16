@@ -14,6 +14,7 @@
 * \[\[Using the Enhanced Callback]]
 * \[\[Using SolverWrapper Events]]
 * \[\[ActiveX DLL FAQ]]
+* \[\[Using Without Registration]]
 
 **Object Model Overview**
 
