@@ -2,7 +2,7 @@ The ActiveX DLL can be called from your VBA projects without registration. You c
 
 THIS IS NOT THE RECOMMENDED SETUP, but is shown here just to show the possibilities. If you go the non-registration route, you will not have access to IntelliSense nor the Object Browser from VBA.
 
-These are declares needed to run twinBASIC DLL without registration:
+These are declarations that are needed in your VBA project to run twinBASIC DLL without registration:
 ```vba
 Option Explicit
 
