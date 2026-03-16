@@ -6,7 +6,7 @@ Also of note is that the DLL requires no dependencies (such as .Net Framework) a
 
 I have included the [twinBASIC source](https://github.com/GCuser99/SolverWrapper/tree/main/Sources) and [project file](https://github.com/GCuser99/SolverWrapper/tree/main/), and the [Inno Setup script](https://github.com/GCuser99/SolverWrapper/tree/main/Setup%20Script) in case you would like to compile and install from scratch.
 
-For more details on installation, see the [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq) in this Wiki.
+For more details on installation, see the [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki/activex-dll-faq) in this Wiki.
 
 The SolverWrapper's ActiveX DLL Object Model in VBA's Object Browser:
 <img src="https://github.com/GCuser99/SolverWrapper/wiki/img/object_browser_view.png" alt="ObjectBrowser" width=65% height=65%>
