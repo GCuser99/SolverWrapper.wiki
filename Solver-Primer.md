@@ -90,4 +90,4 @@ Provide good starting values. For nonlinear problems, starting close to the expe
 
 ### Next Topic
 
-[Introduction](https://github.com/GCuser99/SolverWrapper/wiki/Introduction)
+[A Walkthrough Example](https://github.com/GCuser99/SolverWrapper/wiki/A-Walkthrough-Example)
