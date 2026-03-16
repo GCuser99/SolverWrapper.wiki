@@ -1,4 +1,4 @@
-The following example automates solving the problem in SOLVSAMP.XLS (discussed above) on the "Portfolio of Securities" worksheet. A brief description of the automation code follows.
+The following example automates solving the problem in SOLVSAMP.XLS (discussed [here](https://github.com/GCuser99/SolverWrapper/wiki/Sample-Test-Code)) on the "Portfolio of Securities" worksheet. A brief description of the automation code follows.
 
 ```vba
 Sub Solve_Portfolio_of_Securities()
