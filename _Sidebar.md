@@ -7,7 +7,7 @@
 
 **How-to Topics**
 
-* \[\[Example Test Code]]
+* \[\[Sample Test Code]]
 * \[\[A Walkthrough Example]]
 * \[\[Using the Enhanced Callback]]
 * \[\[Using SolverWrapper Events]]
