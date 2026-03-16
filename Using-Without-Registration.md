@@ -6,7 +6,7 @@ These are declares needed to run twinBASIC DLL without registration:
 ```vba
 Option Explicit
 
-Public Declare PtrSafe Function New_SolvProblem Lib "C:\Users\waite\Documents\SolverWrapper\twinBASIC\Build\SolverWrapper_win64.dll" () As Object
+Public Declare PtrSafe Function New_SolvProblem Lib "[Path to DLL]\SolverWrapper_win64.dll" () As Object
 'Public Declare PtrSafe Function New_SolvProblem Lib "[Path to DLL]\SolverWrapper_win32.dll" () As Object
 
 Public Enum SlvGoalType
