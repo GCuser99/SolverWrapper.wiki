@@ -6,7 +6,7 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 
 * [[Introduction]]
 * [[Choose Your Solution]]
-* [[Example Test Code]]
+* [[Sample Test Code]]
 * [[A Walkthrough Example]]
 * [[Using the Enhanced Callback]]
 * [[Using SolverWrapper Events]]
