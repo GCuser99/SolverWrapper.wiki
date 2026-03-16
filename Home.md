@@ -5,10 +5,10 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 
 * [[Introduction]]
 * [[Choose Your Solution]]
+* [[Sample Test Code]]
 
 ### How-To Topics
 
-* [[Sample Test Code]]
 * [[A Walkthrough Example]]
 * [[Using the Enhanced Callback]]
 * [[Using SolverWrapper Events]]
