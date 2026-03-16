@@ -13,7 +13,8 @@ I have included the [twinBASIC source and project files](https://github.com/GCus
 For more details on installation, see the [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki#activex-dll-faq) in this Wiki.
 
 The SolverWrapper's ActiveX DLL Object Model in VBA's Object Browser:
-<img src="https://github.com/GCuser99/SolverWrapper/wiki/img/object_browser_view.png" alt="ObjectBrowser" width=50% height=50%>
+<img src="https://github.com/GCuser99/SolverWrapper/wiki/img/object_browser_view.png" alt="ObjectBrowser" width=65% height=65%>
+
 ---
 
 ### Using the VBA code library
