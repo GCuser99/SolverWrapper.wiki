@@ -3,8 +3,8 @@
 **Getting Started**
 
 * \[\[Home]]
-* \[\[Solver Primer]]
 * \[\[Introduction]]
+* \[\[Solver Primer]]
 * \[\[Choose Your Solution]]
 * \[\[Sample Test Code]]
 
