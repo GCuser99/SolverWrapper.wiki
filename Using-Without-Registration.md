@@ -80,17 +80,14 @@ SOLVSAMP.XLS is distributed with MS Office Excel and can be found in:
 
 ```vba
 
-Application.LibraryPath \& "\\..\\SAMPLES\\SOLVSAMP.XLS"
+Application.LibraryPath & "\..\SAMPLES\SOLVSAMP.XLS"
 
 ```
-
-
-
 which on many systems can be found here:
 
 ```vba
 
-C:\\Program Files\\Microsoft Office\\root\\Office16\\SAMPLES\\SOLVSAMP.XLS
+C:\Program Files\Microsoft Office\root\Office16\SAMPLES\SOLVSAMP.XLS
 
 ```
 Copy the code below into the sample workbook and then save SOLVSAMP.XLS to SOLVSAMP.XLSM.
