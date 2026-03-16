@@ -4,7 +4,7 @@
 
 * \[\[Home]]
 * \[\[Introduction]]
-* \[\[Choose Your Solution]]
+* \[\[The ActiveX DLL]]
 * \[\[Sample Test Code]]
 
 **How-to Topics**
