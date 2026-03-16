@@ -4,7 +4,7 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 ### Getting Started
 
 * [[Introduction]]
-* [[Choose Your Solution]]
+* [[The ActiveX DLL]]
 * [[Sample Test Code]]
 
 ### How-To Topics
