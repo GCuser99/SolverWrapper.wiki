@@ -1,11 +1,12 @@
 ### SolverWrapper Wiki
+**Getting Started**
 
 * \[\[Home]]
+* \[\[Introduction]]
+* \[\[Choose Your Solution]]
 
 **How-to Topics**
 
-* \[\[Introduction]]
-* \[\[Choose Your Solution]]
 * \[\[Example Test Code]]
 * \[\[A Walkthrough Example]]
 * \[\[Using the Enhanced Callback]]
