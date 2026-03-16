@@ -1,5 +1,3 @@
-# Solver Primer
-
 This page provides a high-level overview of the principles behind spreadsheet optimization. It is intended as background for users who are new to Solver, and can be skipped by those already familiar with the fundamentals.
 
 ---
