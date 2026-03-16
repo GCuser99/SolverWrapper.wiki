@@ -4,12 +4,12 @@
 
 * \[\[Home]]
 * \[\[Introduction]]
-* \[\[Solver Primer]]
 * \[\[Choose Your Solution]]
 * \[\[Sample Test Code]]
 
 **How-to Topics**
 
+* \[\[Solver Primer]]
 * \[\[A Walkthrough Example]]
 * \[\[Using the Enhanced Callback]]
 * \[\[Using SolverWrapper Events]]
