@@ -3,13 +3,13 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 ***
 ### Getting Started
 
-* [[Solver Primer]]
 * [[Introduction]]
 * [[Choose Your Solution]]
 * [[Sample Test Code]]
 
 ### How-To Topics
 
+* [[Solver Primer]]
 * [[A Walkthrough Example]]
 * [[Using the Enhanced Callback]]
 * [[Using SolverWrapper Events]]
