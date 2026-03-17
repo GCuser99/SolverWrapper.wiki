@@ -1,8 +1,9 @@
 ### SolverWrapper Wiki
 
+* \[\[Home]]
+
 **Getting Started**
 
-* \[\[Home]]
 * \[\[Introduction]]
 * \[\[The ActiveX DLL]]
 * \[\[Sample Test Code]]
