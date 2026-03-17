@@ -39,3 +39,7 @@ Function ShowTrial(ByVal reason As Long, ByVal trialNum As Long, oProblem As Sol
     ShowTrial = stopSolver
 End Function
 ```
+
+### Next Topic
+
+[Using SolverWrapper Events](https://github.com/GCuser99/SolverWrapper/wiki/Using-SolverWrapper-Events)
