@@ -68,3 +68,7 @@ Constraints can also be used to limit what type of value a Decision variable can
 
 The image below shows the result of running the above optimization procedure.
 <img src="img/portfolio_of_securities.png" width=75% height=75%>
+
+### Next Topic
+
+[Using the Enhanced Callback](https://github.com/GCuser99/SolverWrapper/wiki/Using-the-Enhanced-Callback)
