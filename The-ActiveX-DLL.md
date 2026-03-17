@@ -2,6 +2,8 @@ This repo includes a 32-/64-bit ActiveX DLL compiled in [twinBASIC](https://twin
 
 In order to use the ActiveX DLL in your VBA projects, you must set a VBA reference to SolverWrapper. From the VBA IDE, select Tools>References and scroll down the list of references until you see SolverWrapper. Click to set the checkmark and then hit OK from the References dialog.
 
+<img src="https://github.com/GCuser99/SolverWrapper/wiki/img/reference.png" alt="Reference" width=65% height=65%>
+
 Also of note is that the DLL requires no dependencies (such as .Net Framework) and was designed so that it can be used (alternatively) without registration, if use of IntelliSense and the Object Browser are not important.
 
 I have included the [twinBASIC source](https://github.com/GCuser99/SolverWrapper/tree/main/Sources) and [project file](https://github.com/GCuser99/SolverWrapper/tree/main/), and the [Inno Setup script](https://github.com/GCuser99/SolverWrapper/tree/main/Setup%20Script) in case you would like to compile and install from scratch.
