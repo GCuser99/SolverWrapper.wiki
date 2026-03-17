@@ -6,6 +6,8 @@ These unique solutions control Solver by communicating directly with the SOLVER3
 
 ### Next Topic
 
+[The ActiveX DLL](https://github.com/GCuser99/SolverWrapper/wiki/The-ActiveX-DLL)
+
 
 
 
