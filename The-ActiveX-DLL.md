@@ -6,7 +6,7 @@ In order to use the ActiveX DLL in your VBA projects, you must set a VBA referen
 
 Also of note is that the DLL requires no dependencies (such as .Net Framework) and was designed so that it can be used (alternatively) without registration, if use of IntelliSense and the Object Browser are not important.
 
-I have included the [twinBASIC source](https://github.com/GCuser99/SolverWrapper/tree/main/Sources) and [project file](https://github.com/GCuser99/SolverWrapper/tree/main/), and the [Inno Setup script](https://github.com/GCuser99/SolverWrapper/tree/main/Setup%20Script) in case you would like to compile and install from scratch.
+I have included the [twinBASIC source](https://github.com/GCuser99/SolverWrapper/tree/main/Sources) and [project file](https://github.com/GCuser99/SolverWrapper/tree/main/), and the [Inno Setup script](https://github.com/GCuser99/SolverWrapper/tree/main/Scripts) in case you would like to compile and install from scratch.
 
 For more details on installation, see the [ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki/activex-dll-faq) in this Wiki.
 
