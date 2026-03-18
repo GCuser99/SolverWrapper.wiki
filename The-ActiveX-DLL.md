@@ -15,12 +15,9 @@ The SolverWrapper's ActiveX DLL Object Model in VBA's Object Browser:
 
 ---
 
-
 ### Next Topic
 
-
-
-\- \[\[Using the ActiveX DLL]] — bla bla bla
+[Sample Test Code](https://github.com/GCuser99/SolverWrapper/wiki/Sample-Test-Code)
 
 
 
