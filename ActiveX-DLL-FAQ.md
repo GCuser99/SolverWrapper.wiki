@@ -22,3 +22,8 @@ To uninstall SolverWrapper from your system, you can run the unins000.exe file i
 Use the SolverWrapper shortcut of your Desktop to navigate to the examples folder in the installation directory. Here you will find test modules that solve each of the optimization problems in the SOLVSAMP.XLS spreadsheet that comes with MS Excel (see readme file for more info). You can move or copy the example test modules (or the entire example directory) to another location on your system. But be sure NOT to move any other files, such as the DLL or the uninstaller file.
 
 Open your copy of SOLVSAMP.XLS document and go to the Visual Basic Editor. Import each of test modules. Select Tools>References and scroll down the list of references until you see SolverWrapper. Click to set the checkmark and then hit OK from the References dialog. Save the file in a location of your choosing as a macro-enabled .xlsm file and then run any of the test procedures. Once the file is saved, this step will not have to be repeated.
+---
+
+### Next Topic
+
+[Using Without Registration](https://github.com/GCuser99/SolverWrapper/wiki/Using-Without-Registration)
