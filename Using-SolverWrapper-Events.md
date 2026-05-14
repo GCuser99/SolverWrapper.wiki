@@ -71,3 +71,7 @@ Private Sub Class_Terminate()
     Debug.Print "terminating SolvEventSink"
 End Sub
 ```
+
+### Next Topic
+
+[ActiveX DLL FAQ](https://github.com/GCuser99/SolverWrapper/wiki/ActiveX-DLL-FAQ)
