@@ -160,7 +160,7 @@ Sub Solve_Portfolio_of_Securities()
     oProblem.Solver.SaveAllTrialSolutions = True
 
     'Step 7: solve the optimization problem
-    oProblem.SolveIt
+    oProblem.Solve
     
     'Step 8: save all trial solutions that passed the constraints to the worksheet for post-processing analysis
     If oProblem.Solver.SaveAllTrialSolutions Then
