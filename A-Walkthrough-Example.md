@@ -62,7 +62,7 @@ Constraints can also be used to limit what type of value a Decision variable can
 
 **Step 6: Set the Solver Options.** Solver has many optional settings that affect the Solver search, such as convergence criteria, the degree of precision to match constraints, etc. For more info, see the [SolvOptions class](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview#solvoptions) in the [Object Model Overview](https://github.com/GCuser99/SolverWrapper/wiki/Object-Model-Overview).
 
-**Step 7: Solve the Problem.** Finally, after defining the problem by setting the Objective, Decision Variables, and Constraints, and then selecting the Solver Engine and Options the optimization can be solved via the ```SolveIt``` method of the ```SolvProblem``` class. The Excel status bar will show progress and a a final status message.
+**Step 7: Solve the Problem.** Finally, after defining the problem by setting the Objective, Decision Variables, and Constraints, and then selecting the Solver Engine and Options the optimization can be solved via the ```Solve``` method of the ```SolvProblem``` class. The Excel status bar will show progress and a a final status message.
 
 **Step 8: Post-Processing.** If the user tells SolverWrapper to save all trial solutions, as shown in the above example by setting the ```SaveAllTrialSolutions``` property to True, then those solutions can be saved to an array or a worksheet Range for further analysis.
 
