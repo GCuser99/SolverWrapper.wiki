@@ -1,10 +1,10 @@
-Just as with the Solver Add-in, SolverWrapper allows for monitoring the optimization progress through a callback function. However, SolverWrapper improves on this by not only passing the callback trigger reason but also passing the trial number and the parent ```SolvProblem``` object for programming convenience. In order to activate the callback, one must set the following before running the ```SolveIt``` method:
+Just as with the Solver Add-in, SolverWrapper allows for monitoring the optimization progress through a callback function. However, SolverWrapper improves on this by not only passing the callback trigger reason but also passing the trial number and the parent ```SolvProblem``` object for programming convenience. In order to activate the callback, one must set the following before running the ```Solve``` method:
 ```vba
     'pass the name of the user-defined callback function
     oProblem.Solver.UserCallbackMacroName = "ShowTrial" 'assumes ShowTrial function resides in ThisWorkbook
     'oProblem.Solver.UserCallbackMacroName = ActiveWorkbook.Name & "!" & "ShowTrial" 'if not in ThisWorkbook
     
-    oProblem.SolveIt
+    oProblem.Solve
 ```
 The following illustrates an example callback function. The function must adhere to the following input arguments, and must return a Boolean specifying whether or not to stop Solver.
 ```vba
