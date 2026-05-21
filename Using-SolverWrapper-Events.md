@@ -13,7 +13,7 @@ In order for SolverWrapper events to be triggered, the ```EnableEvents``` proper
         Set eventSink.Problem = oProblem
     End If
     
-    oProblem.SolveIt
+    oProblem.Solve
 ```
 In order then to process the SolverWrapper events, the user should create their own event sink class, such as the example below:
 ```vba
