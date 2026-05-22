@@ -16,7 +16,6 @@ Problem.Initialize ws
 |SolvProblem|DecisionVars|Exposes the DecisionVars object.|
 |SolvProblem|Initialize|Initializes the problem - this must be called before all other methods.|
 |SolvProblem|Objective|Exposes the Objective object.|
-|SolvProblem|Reset|Resets the problem objective and decision variables without affecting the solver options.|
 |SolvProblem|GetSolutionsArray|Returns a Variant array containing all intermediate (trial) and final solutions, as well as a flag indicating whether each solution passed all problem contraints.|
 |SolvProblem|SaveSolutionsToRange|Saves all intermediate and final solutions to the given Worksheet Range.|
 |SolvProblem|ShowTrial|Fires on each solution trial iteration to allow user to perform intermediate processing.|
