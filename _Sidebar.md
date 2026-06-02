@@ -19,7 +19,6 @@
 
 **Object Model Overview**
 
-* \[\[ClassFactory]]
 * \[\[SolvConstraints]]
 * \[\[SolvDecisionVars]]
 * \[\[SolvObjective]]
