@@ -18,7 +18,6 @@ Welcome to the SolverWrapper Wiki! Suggestions and contributions are welcome in 
 
 ### Object Model Overview
 
-* [[ClassFactory]]
 * [[SolvConstraints]]
 * [[SolvDecisionVars]]
 * [[SolvObjective]]
